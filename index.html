@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chromatic Guitar Tuner</title>
+  <meta name="description" content="Chromatic guitar tuner that works offline.">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Tuner">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app" id="app" data-state="idle">
+    <header class="top">
+      <h1>Chromatic Tuner</h1>
+      <span class="a4">A4 = 440 Hz</span>
+    </header>
+
+    <section class="readout" aria-label="Detected pitch">
+      <p class="status" id="status" role="status">Tap Start Tuner, then pluck a string</p>
+      <div class="note">
+        <span id="noteName">–</span><sub id="noteOctave"></sub>
+      </div>
+
+      <svg class="gauge" viewBox="0 0 320 178" role="img" aria-label="Tuning meter, flat on the left, sharp on the right">
+        <g id="ticks"></g>
+        <path class="zone" id="zone"/>
+        <text class="gauge-label" x="22" y="170">♭ FLAT</text>
+        <text class="gauge-label" x="298" y="170" text-anchor="end">SHARP ♯</text>
+        <g class="needle" id="needle">
+          <line x1="160" y1="160" x2="160" y2="30"/>
+        </g>
+        <circle class="hub" cx="160" cy="160" r="9"/>
+      </svg>
+
+      <p class="cents" id="cents">--¢</p>
+      <p class="freq"><span id="freq">---.-</span> Hz</p>
+    </section>
+
+    <section class="controls">
+      <select class="tuning" id="tuning" aria-label="Tuning for reference tones"></select>
+      <div class="strings" role="group" aria-label="Reference tones">
+        <button type="button" class="string" data-note="E2" data-midi="40" aria-pressed="false">E<small>2</small></button>
+        <button type="button" class="string" data-note="A2" data-midi="45" aria-pressed="false">A<small>2</small></button>
+        <button type="button" class="string" data-note="D3" data-midi="50" aria-pressed="false">D<small>3</small></button>
+        <button type="button" class="string" data-note="G3" data-midi="55" aria-pressed="false">G<small>3</small></button>
+        <button type="button" class="string" data-note="B3" data-midi="59" aria-pressed="false">B<small>3</small></button>
+        <button type="button" class="string" data-note="E4" data-midi="64" aria-pressed="false">E<small>4</small></button>
+      </div>
+      <button type="button" class="start" id="startButton">Start Tuner</button>
+    </section>
+
+    <div class="error" id="error" role="alert" hidden>
+      <p id="errorText"></p>
+      <button type="button" id="errorClose">OK</button>
+    </div>
+  </main>
+  <noscript><p class="noscript">This tuner needs JavaScript.</p></noscript>
+  <script src="app.js"></script>
+</body>
+</html>
